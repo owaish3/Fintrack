@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080f1d">
+    <meta name="description" content="FinTrack personal finance dashboard to manage income, expenses and savings.">
+
+    <title>FinTrack | Personal Finance Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">₹</div>
+            <h2>Fin<span>Track</span></h2>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="navigation">
+
+            <a href="#dashboard" class="nav-link active">
+                <span>⌂</span>
+                Dashboard
+            </a>
+
+            <a href="#transactions" class="nav-link">
+                <span>⇄</span>
+                Transactions
+            </a>
+
+            <a href="#analytics" class="nav-link">
+                <span>▥</span>
+                Analytics
+            </a>
+
+            <a href="#budgets" class="nav-link">
+                <span>◷</span>
+                Budgets
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">₹</div>
+
+                <div>
+                    <h4>Personal Account</h4>
+                    <p>Finance workspace</p>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p class="subtitle">
+                    Welcome back! Here's your financial overview.
+                </p>
+            </div>
+
+            <div class="header-actions topbar-right">
+
+                <span id="currentDate" class="date-display"></span>
+
+                <button id="addTransactionBtn" class="primary-btn">
+                    + Add Transaction
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-header">
+                    Total Balance
+                    <div class="stat-icon purple">₹</div>
+                </div>
+
+                <h2 id="totalBalance">₹0</h2>
+
+                <p class="stat-description">Overall balance</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-header">
+                    Total Income
+                    <div class="stat-icon green">↗</div>
+                </div>
+
+                <h2 id="totalIncome">₹0</h2>
+
+                <p class="stat-description">This month</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-header">
+                    Total Expenses
+                    <div class="stat-icon red">↘</div>
+                </div>
+
+                <h2 id="totalExpenses">₹0</h2>
+
+                <p class="stat-description">This month</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-header">
+                    Total Savings
+                    <div class="stat-icon blue">◇</div>
+                </div>
+
+                <h2 id="totalSavings">₹0</h2>
+
+                <p class="stat-description">This month's savings</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MAIN CHARTS -->
+        <section class="charts-grid" id="analytics">
+
+            <!-- INCOME VS EXPENSES -->
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h3>Income vs Expenses</h3>
+                        <p>Monthly financial comparison</p>
+                    </div>
+
+                    <select id="chartPeriod">
+                        <option value="6">Last 6 months</option>
+                        <option value="12" selected>Last 12 months</option>
+                    </select>
+
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="spendingChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <!-- EXPENSE CATEGORIES -->
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h3>Expense Categories</h3>
+                        <p>Where your money goes</p>
+                    </div>
+
+                </div>
+
+                <div class="category-chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+
+                <div id="categoryLegend" class="category-legend"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADVANCED ANALYTICS -->
+        <section class="advanced-analytics" id="advancedAnalytics">
+
+            <div class="section-heading">
+                <h2>Financial Analytics</h2>
+                <p>
+                    Understand your financial health and spending patterns.
+                </p>
+            </div>
+
+
+            <!-- ANALYTICS SUMMARY -->
+            <div class="analytics-summary">
+
+                <div class="analytics-stat">
+
+                    <div class="stat-header">
+                        Savings Rate
+                        <div class="stat-icon green">%</div>
+                    </div>
+
+                    <h2 id="savingsRate">N/A</h2>
+
+                    <span id="savingsRateMessage">
+                        Add income to calculate your savings rate.
+                    </span>
+
+                </div>
+
+
+                <div class="analytics-stat">
+
+                    <div class="stat-header">
+                        Financial Health Score
+                        <div class="stat-icon blue">✦</div>
+                    </div>
+
+                    <h2 id="healthScore">N/A</h2>
+
+                    <span id="healthMessage">
+                        Add income to calculate your financial health.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- SPENDING TREND -->
+            <div class="trend-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h3>Monthly Spending Trend</h3>
+                        <p>Track how your expenses change over time.</p>
+                    </div>
+
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="monthlyTrendChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <!-- FINANCIAL INSIGHTS -->
+            <div class="insights-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h3>Financial Insights</h3>
+                        <p>
+                            Automatic observations based on your transactions.
+                        </p>
+                    </div>
+
+                    <div class="stat-icon green">✦</div>
+
+                </div>
+
+                <div id="financialInsights" class="financial-insights">
+                    <div class="empty-state">
+                        <p>No financial insights yet.</p>
+                        <p>Add transactions to discover your spending patterns.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT TRANSACTIONS -->
+        <section
+            class="dashboard-card transactions-card"
+            id="transactions"
+        >
+
+            <div class="card-header">
+
+                <div>
+                    <h3>Recent Transactions</h3>
+                    <p>Search and filter your transactions</p>
+                </div>
+
+                <button id="viewAllBtn" class="secondary-btn">
+                    View All
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="transaction-toolbar">
+
+                <input
+                    type="search"
+                    id="transactionSearch"
+                    placeholder="Search name, category or type..."
+                    aria-label="Search transactions"
+                >
+
+                <select
+                    id="transactionMonthFilter"
+                    aria-label="Filter transactions by month"
+                >
+                    <option value="all">All Months</option>
+                </select>
+
+            </div>
+
+
+            <!-- TRANSACTION TABLE -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Transaction</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionList">
+
+                        <tr>
+                            <td colspan="4" class="empty-state">
+                                No transactions yet. Add your first transaction!
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM SECTION -->
+        <section class="bottom-grid" id="budgets">
+
+            <!-- MONTHLY BUDGET -->
+            <div class="budget-panel">
+
+                <div class="card-header">
+
+                    <div>
+                        <h3>Monthly Budget</h3>
+                        <p>Track your monthly spending limit</p>
+                    </div>
+
+                    <button id="editBudgetBtn" class="secondary-btn">
+                        Edit Budget
+                    </button>
+
+                </div>
+
+
+                <div class="budget-total">
+
+                    <h2 id="budgetSpent">₹0</h2>
+
+                    <span id="budgetLimit">of ₹20,000</span>
+
+                </div>
+
+
+                <div class="progress-track">
+
+                    <div
+                        id="budgetProgress"
+                        class="progress-fill"
+                    ></div>
+
+                </div>
+
+
+                <p id="budgetMessage" class="budget-message">
+                    Track your spending against your monthly budget.
+                </p>
+
+            </div>
+
+
+            <!-- MANAGE DATA -->
+            <div class="csv-card">
+
+                <div>
+
+                    <div class="stat-icon blue">⇅</div>
+
+                    <h3>Manage Your Data</h3>
+
+                    <p>
+                        Import or export your transactions using CSV files.
+                    </p>
+
+                </div>
+
+
+                <div class="csv-actions">
+
+                    <label
+                        for="csvInput"
+                        class="secondary-btn"
+                    >
+                        Import CSV
+                    </label>
+
+                    <input
+                        type="file"
+                        id="csvInput"
+                        accept=".csv,text/csv"
+                        hidden
+                    >
+
+                    <button id="exportBtn" class="primary-btn">
+                        Export CSV
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <p>© 2026 FinTrack. Personal Finance Dashboard.</p>
+
+            <p>Manage smarter. Save better.</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ADD TRANSACTION MODAL -->
+<div class="modal-overlay" id="transactionModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <h2>Add Transaction</h2>
+
+            <button
+                id="closeModal"
+                class="close-btn"
+                type="button"
+                aria-label="Close modal"
+            >
+                &times;
+            </button>
+
+        </div>
+
+
+        <form id="transactionForm">
+
+            <label for="transactionTitle">
+                Transaction Name
+            </label>
+
+            <input
+                type="text"
+                id="transactionTitle"
+                placeholder="e.g. Monthly Salary"
+                required
+            >
+
+
+            <label for="transactionAmount">
+                Amount (₹)
+            </label>
+
+            <input
+                type="number"
+                id="transactionAmount"
+                min="0.01"
+                step="0.01"
+                placeholder="Enter amount"
+                required
+            >
+
+
+            <label for="transactionType">
+                Transaction Type
+            </label>
+
+            <select id="transactionType" required>
+
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+
+            </select>
+
+
+            <label for="transactionCategory">
+                Category
+            </label>
+
+            <select id="transactionCategory" required>
+
+                <option value="Food">Food</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Transport">Transport</option>
+                <option value="Bills">Bills</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Health">Health</option>
+                <option value="Education">Education</option>
+                <option value="Salary">Salary</option>
+                <option value="Business">Business</option>
+                <option value="Other">Other</option>
+
+            </select>
+
+
+            <label for="transactionDate">
+                Date
+            </label>
+
+            <input
+                type="date"
+                id="transactionDate"
+                required
+            >
+
+
+            <button
+                type="submit"
+                class="primary-btn submit-btn modal-submit"
+            >
+                Save Transaction
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="js/script.js"></script>
+
+</body>
+</html>
